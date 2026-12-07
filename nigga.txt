@@ -1,0 +1,44 @@
+--[[
+    Positive Redeemer
+    Developer: TeaHack
+    Version: 2.0
+]]
+
+local URL = "https://raw.githubusercontent.com/joshromeo47-sudo/Positive-Redeemer/main/loader.lua"
+
+local function Start()
+    print("[Positive Redeemer] Starting...")
+
+    local success, source = pcall(function()
+        return game:HttpGet(URL, true)
+    end)
+
+    if not success then
+        warn("[Positive Redeemer] Download failed: " .. tostring(source))
+        return
+    end
+
+    if type(source) ~= "string" or #source == 0 then
+        warn("[Positive Redeemer] Empty script or invalid URL")
+        return
+    end
+
+    local compileSuccess, compiled = pcall(loadstring, source)
+
+    if not compileSuccess or not compiled then
+        warn("[Positive Redeemer] Compilation failed: " .. tostring(compiled))
+        return
+    end
+
+    local runSuccess, result = pcall(compiled)
+
+    if not runSuccess then
+        warn("[Positive Redeemer] Runtime error: " .. tostring(result))
+        return
+    end
+
+    print("[Positive Redeemer] Successfully loaded!")
+    return result
+end
+
+Start()
